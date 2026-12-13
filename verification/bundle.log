@@ -1,0 +1,329 @@
+def Problems.DiskFive.Statement.Point : Type 0 := Prod Real Real
+
+def Problems.DiskFive.Statement.sqDist (p q : Problems.DiskFive.Statement.Point) : Real :=
+  HAdd.hAdd (HPow.hPow (HSub.hSub (Prod.fst p) (Prod.fst q)) (OfNat.ofNat 2))
+    (HPow.hPow (HSub.hSub (Prod.snd p) (Prod.snd q)) (OfNat.ofNat 2))
+
+def Problems.DiskFive.Statement.Fits :
+  forall {n : Nat}, (Fin n → Problems.DiskFive.Statement.Point) → Sort 0 :=
+  fun {n : Nat} (p : Fin n → Problems.DiskFive.Statement.Point) =>
+  Exists
+    (fun (c : Problems.DiskFive.Statement.Point) =>
+    Exists
+      (fun (r : Real) =>
+      And (LE.le (OfNat.ofNat 0) r)
+        (And (LT.lt r (OfNat.ofNat 1))
+          (forall (i : Fin n),
+          LE.le (Problems.DiskFive.Statement.sqDist (p i) c) (HPow.hPow r (OfNat.ofNat 2))))))
+
+def Problems.DiskFive.Statement.NoFour :
+  forall {n : Nat}, (Fin n → Problems.DiskFive.Statement.Point) → Sort 0 :=
+  fun {n : Nat} (p : Fin n → Problems.DiskFive.Statement.Point) =>
+  forall (color : Fin n → Fin (OfNat.ofNat 4)),
+  Exists
+    (fun (i : Fin n) =>
+    Exists
+      (fun (j : Fin n) =>
+      And (Eq (Problems.DiskFive.Statement.sqDist (p i) (p j)) (OfNat.ofNat 1))
+        (Eq (color i) (color j))))
+
+def Problems.DiskFive.Statement.Main :
+  Sort 0 :=
+  Exists
+    (fun (n : Nat) =>
+    Exists
+      (fun (p : Fin n → Problems.DiskFive.Statement.Point) =>
+      And (Function.Injective p)
+        (And (Problems.DiskFive.Statement.Fits p) (Problems.DiskFive.Statement.NoFour p))))
+
+def Problems.DiskFive.CompactStatement.FiniteInside (a._@._internal._hyg.0 : Real) : Sort 0 :=
+  Exists
+    (fun (n : Nat) =>
+    Exists
+      (fun (p : Fin n → Problems.DiskFive.Statement.Point) =>
+      And (Function.Injective p)
+        (And (Problems.DiskFive.Statement.NoFour p)
+          (Exists
+            (fun (r : Real) =>
+            And (LE.le (OfNat.ofNat 0) r)
+              (And (LT.lt r a._@._internal._hyg.0)
+                (forall (i : Fin n),
+                LE.le
+                  (Problems.DiskFive.Statement.sqDist (p i) (Prod.mk (OfNat.ofNat 0) (OfNat.ofNat 0)))
+                  (HPow.hPow r (OfNat.ofNat 2)))))))))
+
+def Problems.DiskFive.CriticalStatement.critical :
+  Real :=
+  Real.sqrt
+    (HSub.hSub (HDiv.hDiv (OfNat.ofNat 4) (OfNat.ofNat 3))
+      (HDiv.hDiv (OfNat.ofNat 1) (Real.sqrt (OfNat.ofNat 3))))
+
+def Problems.DiskFive.CriticalStatement.Achieved (a._@._internal._hyg.0 : Real) : Sort 0 :=
+  And (LE.le (OfNat.ofNat 0) a._@._internal._hyg.0)
+    (Exists
+      (fun (n : Nat) =>
+      Exists
+        (fun (p : Fin n → Problems.DiskFive.Statement.Point) =>
+        Exists
+          (fun (o : Problems.DiskFive.Statement.Point) =>
+          And (Function.Injective p)
+            (And (Problems.DiskFive.Statement.NoFour p)
+              (forall (i : Fin n),
+              LE.le (Problems.DiskFive.Statement.sqDist (p i) o)
+                (HPow.hPow a._@._internal._hyg.0 (OfNat.ofNat 2))))))))
+
+def Problems.DiskFive.CriticalStatement.SharpFinite :
+  Sort 0 :=
+  forall (R : Real),
+  LT.lt Problems.DiskFive.CriticalStatement.critical R →
+  Problems.DiskFive.CompactStatement.FiniteInside R
+
+def Problems.DiskFive.CriticalStatement.SharpThreshold :
+  Sort 0 :=
+  forall (R : Real),
+  Iff (Problems.DiskFive.CriticalStatement.Achieved R)
+    (LT.lt Problems.DiskFive.CriticalStatement.critical R)
+
+def Problems.DiskFive.CriticalStatement.SharpInf :
+  Sort 0 :=
+  Eq (InfSet.sInf (Set.ofPred (fun (R : Real) => Problems.DiskFive.CriticalStatement.Achieved R)))
+    Problems.DiskFive.CriticalStatement.critical
+
+def Problems.DiskFive.Algebraic.Statement.Coordinates :
+  forall {n : Nat}, (Fin n → Problems.DiskFive.Statement.Point) → Sort 0 :=
+  fun {n : Nat} (p : Fin n → Problems.DiskFive.Statement.Point) =>
+  forall (i : Fin n),
+  And (IsAlgebraic Rat (Prod.fst (p i))) (IsAlgebraic Rat (Prod.snd (p i)))
+
+def Problems.DiskFive.Algebraic.Statement.HasFive :
+  forall {n : Nat}, (Fin n → Problems.DiskFive.Statement.Point) → Sort 0 :=
+  fun {n : Nat} (p : Fin n → Problems.DiskFive.Statement.Point) =>
+  Exists
+    (fun (c : Fin n → Fin (OfNat.ofNat 5)) =>
+    forall (i j : Fin n),
+    Eq (Problems.DiskFive.Statement.sqDist (p i) (p j)) (OfNat.ofNat 1) → Ne (c i) (c j))
+
+def Problems.DiskFive.Algebraic.Statement.DeleteFour :
+  forall {n : Nat}, (Fin n → Problems.DiskFive.Statement.Point) → Sort 0 :=
+  fun {n : Nat} (p : Fin n → Problems.DiskFive.Statement.Point) =>
+  forall (a : Fin n),
+  Exists
+    (fun (c : Fin n → Fin (OfNat.ofNat 4)) =>
+    forall (i j : Fin n),
+    Ne i a → Ne j a → Eq (Problems.DiskFive.Statement.sqDist (p i) (p j)) (OfNat.ofNat 1) → Ne
+      (c i) (c j))
+
+def Problems.DiskFive.Algebraic.Statement.ExactInside (a._@._internal._hyg.0 : Real) : Sort 0 :=
+  Exists
+    (fun (n : Nat) =>
+    Exists
+      (fun (p : Fin n → Problems.DiskFive.Statement.Point) =>
+      And (Function.Injective p)
+        (And (Problems.DiskFive.Algebraic.Statement.Coordinates p)
+          (And (Problems.DiskFive.Statement.NoFour p)
+            (And (Problems.DiskFive.Algebraic.Statement.HasFive p)
+              (And (Problems.DiskFive.Algebraic.Statement.DeleteFour p)
+                (Exists
+                  (fun (r : Rat) =>
+                  And (LT.lt (OfNat.ofNat 0) r)
+                    (And (LT.lt (Rat.cast r) a._@._internal._hyg.0)
+                      (And (LT.lt r (OfNat.ofNat 1))
+                        (forall (i : Fin n),
+                        LE.le
+                          (Problems.DiskFive.Statement.sqDist (p i)
+                            (Prod.mk (OfNat.ofNat 0) (OfNat.ofNat 0)))
+                          (HPow.hPow (Rat.cast r) (OfNat.ofNat 2)))))))))))))
+
+def Problems.DiskFive.Algebraic.Statement.SharpAlgebraic :
+  Sort 0 :=
+  forall (R : Real),
+  LT.lt Problems.DiskFive.CriticalStatement.critical R →
+  Problems.DiskFive.Algebraic.Statement.ExactInside R
+
+def Problems.DiskFive.Lower.BorelStatement.ClosedBorel :
+  Sort 0 :=
+  forall (o : Complex),
+  Exists
+    (fun (d : Complex → Fin (OfNat.ofNat 4)) =>
+    And (Measurable d)
+      (forall (x y : Complex),
+      LE.le (Norm.norm (HSub.hSub x o)) Problems.DiskFive.CriticalStatement.critical → LE.le
+          (Norm.norm (HSub.hSub y o)) Problems.DiskFive.CriticalStatement.critical →
+      Eq (Norm.norm (HSub.hSub x y)) (OfNat.ofNat 1) → Ne (d x) (d y)))
+
+def Problems.DiskFive.Five.BorelStatement.UnitBorel :
+  Sort 0 :=
+  forall (o : Complex),
+  Exists
+    (fun (d : Complex → Fin (OfNat.ofNat 5)) =>
+    And (Measurable d)
+      (forall (x y : Complex),
+      LE.le (Norm.norm (HSub.hSub x o)) (OfNat.ofNat 1) → LE.le (Norm.norm (HSub.hSub y o))
+          (OfNat.ofNat 1) →
+      Eq (Norm.norm (HSub.hSub x y)) (OfNat.ofNat 1) → Ne (d x) (d y)))
+
+def Problems.DiskFive.Five.ThresholdStatement.Colorable (k : Nat)
+  (D : Problems.DiskFive.Statement.Point → Sort 0) :
+  Sort 0 :=
+  Exists
+    (fun (c : Problems.DiskFive.Statement.Point → Fin k) =>
+    forall (p q : Problems.DiskFive.Statement.Point),
+    D p → D q → Eq (Problems.DiskFive.Statement.sqDist p q) (OfNat.ofNat 1) → Ne (c p) (c q))
+
+def Problems.DiskFive.Five.ThresholdStatement.ExactlyFive (D :
+    Problems.DiskFive.Statement.Point → Sort 0) :
+  Sort 0 :=
+  And (Problems.DiskFive.Five.ThresholdStatement.Colorable (OfNat.ofNat 5) D)
+    (Not (Problems.DiskFive.Five.ThresholdStatement.Colorable (OfNat.ofNat 4) D))
+
+def Problems.DiskFive.Five.ThresholdStatement.Closed (o : Problems.DiskFive.Statement.Point) (R : Real)
+  (a._@._internal._hyg.0 : Problems.DiskFive.Statement.Point) :
+  Sort 0 :=
+  LE.le (Problems.DiskFive.Statement.sqDist a._@._internal._hyg.0 o) (HPow.hPow R (OfNat.ofNat 2))
+
+def Problems.DiskFive.Five.ThresholdStatement.Open (o : Problems.DiskFive.Statement.Point) (R : Real)
+  (a._@._internal._hyg.0 : Problems.DiskFive.Statement.Point) :
+  Sort 0 :=
+  LT.lt (Problems.DiskFive.Statement.sqDist a._@._internal._hyg.0 o) (HPow.hPow R (OfNat.ofNat 2))
+
+def Problems.DiskFive.Five.ThresholdStatement.DiskSpectrum :
+  Sort 0 :=
+  forall (R : Real),
+  LE.le (OfNat.ofNat 0) R → LE.le R (OfNat.ofNat 1) → (forall (o :
+      Problems.DiskFive.Statement.Point),
+  And
+    (Iff
+      (Problems.DiskFive.Five.ThresholdStatement.ExactlyFive
+        (Problems.DiskFive.Five.ThresholdStatement.Closed o R))
+      (LT.lt Problems.DiskFive.CriticalStatement.critical R))
+    (Iff
+      (Problems.DiskFive.Five.ThresholdStatement.ExactlyFive
+        (Problems.DiskFive.Five.ThresholdStatement.Open o R))
+      (LT.lt Problems.DiskFive.CriticalStatement.critical R)))
+
+def Problems.DiskFive.Transfer.Statement.WeakOnDisk :
+  forall {k : Nat}, Real → (Complex → Fin k) → Sort 0 :=
+  fun {k : Nat} (R : Real) (d : Complex → Fin k) =>
+  And (Measurable d)
+    (Filter.Eventually
+      (fun (p : Prod Complex OAI.EuclideanFiveColor.Angles) =>
+      Membership.mem (Metric.ball (OfNat.ofNat 0) R) (Prod.fst p) → Membership.mem
+          (Metric.ball (OfNat.ofNat 0) R)
+          (HAdd.hAdd (Prod.fst p) (OAI.EuclideanFiveColor.direction (Prod.snd p))) →
+      Ne (d (Prod.fst p)) (d (HAdd.hAdd (Prod.fst p) (OAI.EuclideanFiveColor.direction (Prod.snd p)))))
+      (MeasureTheory.ae
+        (MeasureTheory.Measure.prod MeasureTheory.MeasureSpace.volume
+          OAI.EuclideanFiveColor.angularMeasure)))
+
+def Problems.DiskFive.WeakStatement.WeakThreshold :
+  Sort 0 :=
+  forall (R : Real),
+  Iff
+    (Exists
+      (fun (d : Complex → Fin (OfNat.ofNat 4)) =>
+      Problems.DiskFive.Transfer.Statement.WeakOnDisk R d))
+    (LE.le R Problems.DiskFive.CriticalStatement.critical)
+
+def Problems.DiskFive.Statement.OpenSemicircle :
+  forall {n : Nat}, (Fin n → Problems.DiskFive.Statement.Point) → Sort 0 :=
+  fun {n : Nat} (p : Fin n → Problems.DiskFive.Statement.Point) =>
+  Exists
+    (fun (u : Problems.DiskFive.Statement.Point) =>
+    And (Ne u (Prod.mk (OfNat.ofNat 0) (OfNat.ofNat 0)))
+      (forall (i : Fin n),
+      Eq (Problems.DiskFive.Statement.sqDist (p i) (Prod.mk (OfNat.ofNat 0) (OfNat.ofNat 0)))
+          (OfNat.ofNat 1) →
+      LT.lt (OfNat.ofNat 0) (Problems.DiskFive.Statement.dot (p i) u)))
+
+def Problems.DiskFive.Statement.Semicircle :
+  Sort 0 :=
+  forall (n : Nat) (p : Fin n → Problems.DiskFive.Statement.Point),
+  (forall (i : Fin n),
+    LE.le (Problems.DiskFive.Statement.sqDist (p i) (Prod.mk (OfNat.ofNat 0) (OfNat.ofNat 0)))
+      (OfNat.ofNat 1)) →
+  Iff (Problems.DiskFive.Statement.Fits p) (Problems.DiskFive.Statement.OpenSemicircle p)
+
+def Problems.DiskFive.WindowStatement.det (p q : Problems.DiskFive.Statement.Point) : Real :=
+  HSub.hSub (HMul.hMul (Prod.fst p) (Prod.snd q)) (HMul.hMul (Prod.snd p) (Prod.fst q))
+
+def Problems.DiskFive.WindowStatement.Boundary :
+  forall {n : Nat}, (Fin n → Problems.DiskFive.Statement.Point) → Fin n → Sort 0 :=
+  fun {n : Nat} (p : Fin n → Problems.DiskFive.Statement.Point) (i : Fin n) =>
+  Eq (Problems.DiskFive.Statement.sqDist (p i) (Prod.mk (OfNat.ofNat 0) (OfNat.ofNat 0)))
+    (OfNat.ofNat 1)
+
+def Problems.DiskFive.WindowStatement.Window :
+  forall {n : Nat}, (Fin n → Problems.DiskFive.Statement.Point) → Fin n → Fin n → Sort 0 :=
+  fun {n : Nat} (p : Fin n → Problems.DiskFive.Statement.Point) (a i : Fin n) =>
+  Problems.DiskFive.WindowStatement.Boundary p i → Or
+    (LT.lt (OfNat.ofNat 0) (Problems.DiskFive.WindowStatement.det (p a) (p i)))
+    (And (Eq (Problems.DiskFive.WindowStatement.det (p a) (p i)) (OfNat.ofNat 0))
+      (LT.lt (OfNat.ofNat 0) (Problems.DiskFive.Statement.dot (p a) (p i))))
+
+def Problems.DiskFive.WindowStatement.FitsOn :
+  forall {n : Nat}, (Fin n → Problems.DiskFive.Statement.Point) → (Fin n → Sort 0) → Sort 0 :=
+  fun {n : Nat} (p : Fin n → Problems.DiskFive.Statement.Point) (K : Fin n → Sort 0) =>
+  Exists
+    (fun (c : Problems.DiskFive.Statement.Point) =>
+    Exists
+      (fun (r : Real) =>
+      And (LE.le (OfNat.ofNat 0) r)
+        (And (LT.lt r (OfNat.ofNat 1))
+          (forall (i : Fin n),
+          K i → LE.le (Problems.DiskFive.Statement.sqDist (p i) c) (HPow.hPow r (OfNat.ofNat 2))))))
+
+def Problems.DiskFive.WindowStatement.NoFourOn :
+  forall {n : Nat}, (Fin n → Problems.DiskFive.Statement.Point) → (Fin n → Sort 0) → Sort 0 :=
+  fun {n : Nat} (p : Fin n → Problems.DiskFive.Statement.Point) (K : Fin n → Sort 0) =>
+  forall (color : Fin n → Fin (OfNat.ofNat 4)),
+  Exists
+    (fun (i : Fin n) =>
+    Exists
+      (fun (j : Fin n) =>
+      And (K i)
+        (And (K j)
+          (And (Eq (Problems.DiskFive.Statement.sqDist (p i) (p j)) (OfNat.ofNat 1))
+            (Eq (color i) (color j))))))
+
+def Problems.DiskFive.WindowStatement.SearchCriterion :
+  Sort 0 :=
+  forall (n : Nat) (p : Fin n → Problems.DiskFive.Statement.Point),
+  (forall (i : Fin n),
+    LE.le (Problems.DiskFive.Statement.sqDist (p i) (Prod.mk (OfNat.ofNat 0) (OfNat.ofNat 0)))
+      (OfNat.ofNat 1)) →
+  Iff
+    (Exists
+      (fun (K : Fin n → Sort 0) =>
+      And (Problems.DiskFive.WindowStatement.FitsOn p K)
+        (Problems.DiskFive.WindowStatement.NoFourOn p K)))
+    (Or
+      (And (Not (Exists (fun (a : Fin n) => Problems.DiskFive.WindowStatement.Boundary p a)))
+        (Problems.DiskFive.Statement.NoFour p))
+      (Exists
+        (fun (a : Fin n) =>
+        And (Problems.DiskFive.WindowStatement.Boundary p a)
+          (Problems.DiskFive.WindowStatement.NoFourOn p
+            (Problems.DiskFive.WindowStatement.Window p a)))))
+
+theorem Problems.DiskFive.Release.Bundle :
+  And Problems.DiskFive.Statement.Main
+    (And Problems.DiskFive.CriticalStatement.SharpFinite
+      (And Problems.DiskFive.CriticalStatement.SharpThreshold
+        (And Problems.DiskFive.CriticalStatement.SharpInf
+          (And Problems.DiskFive.Algebraic.Statement.SharpAlgebraic
+            (And Problems.DiskFive.Lower.BorelStatement.ClosedBorel
+              (And Problems.DiskFive.Five.BorelStatement.UnitBorel
+                (And Problems.DiskFive.Five.ThresholdStatement.DiskSpectrum
+                  (And Problems.DiskFive.WeakStatement.WeakThreshold
+                    (And Problems.DiskFive.Statement.Semicircle
+                      Problems.DiskFive.WindowStatement.SearchCriterion))))))))) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 80706 declarations with no errors
