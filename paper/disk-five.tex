@@ -1089,18 +1089,21 @@ It does not extract a vertex list. Finding a small explicit configuration
 strictly inside the unit disk, or obtaining an effective size bound as
 $R\downarrow\Rc$, remains a separate problem.
 
-\section*{Provenance and verification}
-This AI-assisted research manuscript and formalization were developed
-in the OpenMath workspace using OpenAI Codex for research and checking. The argument uses the spectral
-rigidity theorem in \oi. The accompanying Lean sources adapt the
-relevant upstream library to the pinned toolchain and prove disk-specific
-lemmas. A separate verification record distinguishes compilation,
-axiom inspection and independent kernel replay. The written and
-formal arguments can differ in intermediate choices, including the
-packing used for localization and the construction of the graph map.
-No external peer review is asserted.
+\clearpage
+\section*{AI methodology and verification}
+OpenAI Codex generated this research draft and the disk-specific Lean
+proofs. The project initiator supplied the question, references and a
+semicircle search idea. Codex searched the literature, developed the
+localization in Section~2, adapted prior analytic tools in Sections~3
+and~6, and derived the four-direction obstruction, switch argument and
+winding count in Sections~4--6. It also worked out the endpoint checks
+and corollaries in Sections~7--9. The sources credit the upstream proofs,
+including the spectral rigidity theorem of \oi.
+The verification record distinguishes Lean compilation, axiom inspection
+and independent kernel replay. Intermediate choices differ, notably the
+packing in Section~2 and the graph map in Section~6. This draft has
+not undergone external peer review.
 
-\newpage
 \begin{thebibliography}{99}\small
 \bibitem{dBE}
 N.~G. de Bruijn and P.~Erd\H{o}s,

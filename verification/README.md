@@ -23,8 +23,9 @@ The following are the original checks of the corresponding Lean sources in the r
 |---|---|---:|---|
 | `Solution.Main` | Fixed goal `Statement.Main` and independent kernel | 80,475 | [main.log](main.log) |
 | `Sharp.ExactResults` | Four radius statements and independent kernel | 80,562 | [exact.log](exact.log) |
+| `Corollaries.Results` | Algebraic vertex-critical witnesses and disk spectrum | 80,631 | [corollaries.log](corollaries.log) |
 
-Both runs used [lean4export](https://github.com/leanprover/lean4export/tree/15f6055e299ad5b89345e533cc2192f4cc00f659) and [nanoda](https://github.com/ammkrn/nanoda_lib/tree/0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929), with the same three permitted axioms. The fixed `Statement.lean` SHA-256 is `2c6e34bd7dae9b27e8279e299473ed8bc57d9796ee671d93ac1df92a5719c86d`.
+All three runs used [lean4export](https://github.com/leanprover/lean4export/tree/15f6055e299ad5b89345e533cc2192f4cc00f659) and [nanoda](https://github.com/ammkrn/nanoda_lib/tree/0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929), with the same three permitted axioms. The fixed `Statement.lean` SHA-256 is `2c6e34bd7dae9b27e8279e299473ed8bc57d9796ee671d93ac1df92a5719c86d`.
 
 ## Map from the manuscript to the code
 

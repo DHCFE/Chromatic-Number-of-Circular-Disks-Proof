@@ -1,1 +1,2 @@
 Problems/DiskFive/OAI/compat.patch whitespace=-blank-at-eol
+verification/*.log whitespace=-blank-at-eol
