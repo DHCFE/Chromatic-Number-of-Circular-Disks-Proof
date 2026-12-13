@@ -1,0 +1,10 @@
+.lake/
+.build/
+*.olean
+*.ilean
+__pycache__/
+*.pyc
+.DS_Store
+*.ndjson
+*.ndjson.zst
+Problems/DiskFive/literature/raw/

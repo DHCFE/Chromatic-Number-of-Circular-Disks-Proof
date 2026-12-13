@@ -1,0 +1,82 @@
+⚠ [8792/8803] Replayed Problems.DiskFive.OAI.Geometry.PlaneColoring.Interfaces
+warning: Problems/DiskFive/OAI/Geometry/PlaneColoring/Interfaces.lean:311:19: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Problems/DiskFive/OAI/Geometry/PlaneColoring/Interfaces.lean:315:19: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Problems/DiskFive/OAI/Geometry/PlaneColoring/Interfaces.lean:322:19: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Problems/DiskFive/OAI/Geometry/PlaneColoring/Interfaces.lean:324:19: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8798/8803] Replayed Problems.DiskFive.OAI.Analysis.PlaneSpectrum.Basic
+warning: Problems/DiskFive/OAI/Analysis/PlaneSpectrum/Basic.lean:415:70: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Problems/DiskFive/OAI/Analysis/PlaneSpectrum/Basic.lean:420:70: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8811/8837] Replayed Problems.DiskFive.OAI.MeasureTheory.CompactFactors.ConditionalSelection
+warning: Problems/DiskFive/OAI/MeasureTheory/CompactFactors/ConditionalSelection.lean:201:17: Variable name `hp` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hp
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Problems/DiskFive/OAI/MeasureTheory/CompactFactors/ConditionalSelection.lean:332:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [8815/8837] Replayed Problems.DiskFive.OAI.MeasureTheory.CompactFactors.Approximation
+warning: Problems/DiskFive/OAI/MeasureTheory/CompactFactors/Approximation.lean:319:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Problems/DiskFive/OAI/MeasureTheory/CompactFactors/Approximation.lean:358:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Problems/DiskFive/OAI/MeasureTheory/CompactFactors/Approximation.lean:409:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Problems/DiskFive/OAI/MeasureTheory/CompactFactors/Approximation.lean:410:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [8817/8837] Replayed Problems.DiskFive.OAI.MeasureTheory.CompactFactors.Kernels
+warning: Problems/DiskFive/OAI/MeasureTheory/CompactFactors/Kernels.lean:512:2: Unused tactic linter: `change EventuallyConst s (ae ν)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Build completed successfully (8837 jobs).
+'OpenMathAcceptance.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 80562 declarations with no errors
+PASS lemma: Problems.DiskFive.Sharp.ExactResults (declared lemma type, axioms, independent kernel)
